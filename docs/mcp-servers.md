@@ -198,6 +198,91 @@ npx @anthropic-ai/claude-code mcp add linear
 
 ---
 
+## Alternative: Composio Gmail MCP
+
+[Composio](https://composio.dev) provides a hosted MCP server for Gmail (and 850+ other
+SaaS apps). It handles OAuth, token refresh, and scoping automatically. This is a good
+option if you want a managed Gmail integration or plan to connect additional services
+through a single provider.
+
+### Why use Composio?
+
+- **Managed auth** — Composio handles OAuth flows, token refresh, and scopes
+- **Broader toolkit** — Access 40+ Gmail actions (fetch, send, draft, label, thread, contacts)
+- **Multi-app** — Same provider for Gmail, Google Calendar, Slack, and hundreds more
+- **SOC 2 Type 2 compliant** — Encrypted at rest and in transit
+
+### Setup
+
+**1. Get a Composio API key:**
+
+Sign up at [composio.dev](https://composio.dev) and get your API key from the dashboard.
+
+**2. Add the MCP server to Claude Code:**
+
+```bash
+claude mcp add --transport sse gmail-composio https://mcp.composio.dev/partner/composio/gmail/<YOUR_COMPOSIO_API_KEY>
+```
+
+This registers an SSE-based MCP server named `gmail-composio` with Claude Code.
+
+**3. Restart Claude Code** for the changes to take effect.
+
+**4. Verify the setup:**
+
+```bash
+# In Claude Code, check MCP servers:
+/mcp
+
+# Test with a query:
+> Summarize my emails from today
+```
+
+### Available Gmail Actions (Composio)
+
+| Action | Description |
+|--------|-------------|
+| `GMAIL_FETCH_EMAILS` | Fetch emails with filtering, pagination, and full content |
+| `GMAIL_SEND_EMAIL` | Send an email |
+| `GMAIL_CREATE_EMAIL_DRAFT` | Create a draft with to/cc/bcc, attachments, threading |
+| `GMAIL_REPLY_TO_THREAD` | Reply within a thread |
+| `GMAIL_LIST_THREADS` | List threads with filtering and pagination |
+| `GMAIL_FETCH_MESSAGE_BY_THREAD_ID` | Get all messages in a thread |
+| `GMAIL_LIST_LABELS` | List all labels |
+| `GMAIL_MODIFY_EMAIL_LABELS` | Add/remove labels from messages |
+| `GMAIL_GET_PROFILE` | Get mailbox profile info |
+| `GMAIL_GET_CONTACTS` | Fetch contacts from the account |
+| `GMAIL_SEARCH_PEOPLE` | Search contacts by name, email, phone |
+
+See the [full action list](https://docs.composio.dev/toolkits/gmail) for all 40+ available actions.
+
+### Using with /email-summary
+
+Once connected, use the `/email-summary` command for fast email digests:
+
+```
+/email-summary              # Summarize today's emails
+/email-summary week         # Summarize this week
+/email-summary from Jane    # Emails from a specific sender
+/email-summary about launch # Emails about a topic
+```
+
+### Composio vs. Standard Gmail MCP
+
+| | Standard Gmail MCP | Composio Gmail MCP |
+|---|---|---|
+| **Setup** | `claude mcp add gmail` | `claude mcp add --transport sse gmail-composio <URL>` |
+| **Auth** | Local OAuth flow | Composio-managed OAuth |
+| **Actions** | Standard Gmail API | 40+ specialized actions |
+| **Other apps** | Gmail only | 850+ SaaS apps via same provider |
+| **Cost** | Free | Free tier available, paid for higher usage |
+| **Privacy** | Direct to Google | Routed through Composio |
+
+Both work with all existing commands (`/triage`, `/gm`, etc.). Choose based on your
+preference for self-hosted vs. managed infrastructure.
+
+---
+
 ## Adding Custom MCP Servers
 
 Claude Code supports any MCP-compatible server. If you use a service that has

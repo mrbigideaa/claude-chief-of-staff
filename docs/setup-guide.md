@@ -111,6 +111,7 @@ Then try these commands:
 /my-tasks list         # See your tasks
 /my-tasks add "Review quarterly metrics" --due 2026-02-15
 /enrich stale          # Check relationship health
+/email-summary         # Summarize today's emails (Composio)
 ```
 
 ---
@@ -131,7 +132,8 @@ After installation, your `~/.claude/` directory looks like this:
 │   ├── gm.md                # Morning briefing
 │   ├── triage.md            # Inbox triage
 │   ├── my-tasks.md          # Task management
-│   └── enrich.md            # Contact enrichment
+│   ├── enrich.md            # Contact enrichment
+│   └── email-summary.md     # Email summarization (Composio)
 ├── objectives/              # Detailed objective files (optional)
 └── task-outputs/            # Work product from task execution
 ```

@@ -72,6 +72,9 @@ Scan all connected channels and get a prioritized list with draft responses.
 ### Task Management (`/my-tasks`)
 Tasks with execution, not just tracking. Claude drafts the email, does the research, preps the document.
 
+### Email Summary (`/email-summary`)
+Get a structured digest of your inbox — grouped by priority with action items extracted. Works with the Composio Gmail MCP server for 40+ email actions. Summarize today, the past week, or filter by sender or topic.
+
 ### Contact Enrichment (`/enrich`)
 Auto-scans email, Slack, WhatsApp, calendar, and meeting notes to build rich relationship profiles. Alerts you when contacts go stale. Suggests what to talk about.
 
@@ -95,7 +98,8 @@ claude-chief-of-staff/
 │   ├── gm.md                    # Morning briefing
 │   ├── triage.md                # Inbox triage
 │   ├── my-tasks.md              # Task management
-│   └── enrich.md                # Contact enrichment
+│   ├── enrich.md                # Contact enrichment
+│   └── email-summary.md         # Email summarization (Composio)
 └── docs/
     ├── setup-guide.md           # Detailed setup walkthrough
     ├── mcp-servers.md           # MCP server installation
@@ -111,6 +115,7 @@ More servers = more capability. Start with the essentials, add over time.
 | Server | Required? | What It Enables |
 |--------|-----------|-----------------|
 | Gmail | **Yes** | Email triage, drafting, sending |
+| Gmail (Composio) | Alternative | Managed Gmail MCP with 40+ actions |
 | Google Calendar | **Yes** | Scheduling, availability, meeting prep |
 | Slack | Recommended | Slack triage, channel monitoring |
 | WhatsApp | Optional | WhatsApp message triage |
