@@ -111,6 +111,7 @@ More servers = more capability. Start with the essentials, add over time.
 | Server | Required? | What It Enables |
 |--------|-----------|-----------------|
 | Gmail | **Yes** | Email triage, drafting, sending |
+| Composio | **Alternative** | Unified email/calendar/Slack via one API |
 | Google Calendar | **Yes** | Scheduling, availability, meeting prep |
 | Slack | Recommended | Slack triage, channel monitoring |
 | WhatsApp | Optional | WhatsApp message triage |

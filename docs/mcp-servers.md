@@ -56,6 +56,84 @@ Update your CLAUDE.md to reference both servers:
 
 ---
 
+### Composio MCP (Alternative to Gmail)
+
+Enables: Email triage, drafting, sending, searching via Composio's unified API platform
+
+**What is Composio?**
+
+Composio is a comprehensive integration platform that provides MCP-compatible access to Gmail, Google Calendar, Slack, and 100+ other services through a single unified API. It offers enhanced features like:
+- Advanced email search and filtering
+- Automated label management
+- Multi-account support
+- SOC 2 Type 2 compliance
+- Built-in rate limiting and retry logic
+
+**Installation:**
+
+```bash
+# Run the setup script
+chmod +x setup-composio.sh
+./setup-composio.sh
+```
+
+Or manually:
+
+```bash
+# Install Composio CLI
+pip install composio-core
+
+# Login and authenticate
+composio login
+
+# Connect Gmail
+composio add gmail
+
+# Verify connection
+composio apps
+```
+
+**Configuration:**
+
+Set your Composio API key (obtained from https://app.composio.dev/apps):
+
+```bash
+export COMPOSIO_API_KEY='your-api-key-here'
+```
+
+Add to your `~/.bashrc` or `~/.zshrc` to persist:
+
+```bash
+echo "export COMPOSIO_API_KEY='your-api-key-here'" >> ~/.bashrc
+```
+
+**Verify it works:**
+
+```bash
+# Test with the email summarization script
+python3 scripts/composio_email_summary.py
+
+# Or use the Claude command
+> /summarize-emails
+```
+
+**Advantages over native Gmail MCP:**
+
+- **Unified authentication** — One API key for all services
+- **Enhanced search** — More powerful email filtering
+- **Better error handling** — Automatic retries and rate limiting
+- **Multi-service** — Easy to add Calendar, Slack, etc. later
+- **Production-ready** — Enterprise-grade security and compliance
+
+**When to use Composio vs native Gmail MCP:**
+
+- **Use Composio if:** You plan to integrate multiple services (Gmail + Calendar + Slack + more), need enterprise-grade security, want unified API management
+- **Use native Gmail MCP if:** You only need Gmail, prefer direct Google OAuth, want simpler setup
+
+See `commands/summarize-emails.md` for full usage documentation.
+
+---
+
 ### Google Calendar
 
 Enables: Scheduling, availability checks, meeting prep, calendar creation
